@@ -1,25 +1,3 @@
-"""
-Machine learning workflow for the Customer Churn Prediction project.
-
-This module:
-- Loads the original training and test splits from the Stage 1 SQLite database
-  through the existing Stage 3 DataProcessor class.
-- Uses Stage 2 cleaning helpers without removing missing predictor values.
-- Creates four deterministic, row-level engineered features.
-- Builds preprocessing and classification pipelines.
-- Evaluates models (including a baseline) using stratified cross-validation.
-- Selects a model and a decision threshold using training data only.
-- Fits models on the full original training set.
-- Evaluates fitted models on the untouched original test set.
-- Predicts churn for new, unlabelled customers.
-
-Before trusting any score, confirm that every feature (for example
-Last_Interaction and Total_Spend) is known before the customer churns,
-and measured the same way at prediction time.
-
-Run this module from a notebook by importing its functions.
-"""
-
 from pathlib import Path
 
 import numpy as np
